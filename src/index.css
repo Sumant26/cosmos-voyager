@@ -1,0 +1,422 @@
+/* Cozy Observatory Glass-Cockpit HUD & Full-Viewport Styles */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #05060c;
+  color: #f1ede6;
+  font-family:
+    'Inter',
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+.mono {
+  font-family:
+    'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+    monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.canvas-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+.hud-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 12px;
+  gap: 10px;
+}
+
+.hud-panel {
+  pointer-events: auto;
+  background: rgba(15, 16, 24, 0.58);
+  backdrop-filter: blur(24px) saturate(125%);
+  -webkit-backdrop-filter: blur(24px) saturate(125%);
+  border: 1px solid rgba(243, 213, 141, 0.14);
+  border-radius: 20px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.52);
+}
+
+.hud-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 9px 20px;
+  border-radius: 9999px;
+}
+
+.hud-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  font-size: 12px;
+  color: #f3d58d;
+}
+
+.hud-metrics-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.hud-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.hud-stat-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+}
+
+.hud-stat-value {
+  font-size: 13px;
+  font-weight: 600;
+  color: #f1f5f9;
+}
+
+.hud-main-row {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.hud-drawer {
+  width: 316px;
+  max-width: 34vw;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 14px;
+  gap: 10px;
+}
+
+.hud-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #f3d58d;
+}
+
+.hud-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-right: 4px;
+}
+
+.hud-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 248, 232, 0.12);
+  background: rgba(255, 250, 240, 0.04);
+  color: #ede9df;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition:
+    background 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease,
+    transform 0.15s ease;
+}
+
+.hud-btn:hover {
+  background: rgba(243, 213, 141, 0.12);
+  border-color: rgba(243, 213, 141, 0.34);
+}
+
+.hud-btn-active {
+  background: rgba(243, 213, 141, 0.18);
+  border-color: rgba(243, 213, 141, 0.56);
+  color: #fef7e6;
+}
+
+.hud-btn-danger {
+  border-color: rgba(244, 63, 94, 0.65);
+  background: rgba(159, 18, 57, 0.45);
+  color: #ffe4e6;
+}
+
+.hud-btn-danger:hover {
+  background: rgba(225, 29, 72, 0.65);
+}
+
+.hud-input {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(243, 213, 141, 0.18);
+  background: rgba(10, 11, 17, 0.72);
+  color: #f5f2eb;
+  font-size: 12px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.hud-input:focus {
+  border-color: rgba(243, 213, 141, 0.62);
+}
+
+.dest-card {
+  width: 100%;
+  text-align: left;
+  padding: 9px 11px;
+  border-radius: 12px;
+  border: 1px solid rgba(243, 213, 141, 0.1);
+  background: rgba(24, 25, 34, 0.52);
+  color: #efeae0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.dest-card:hover {
+  border-color: rgba(243, 213, 141, 0.42);
+  background: rgba(31, 32, 44, 0.78);
+}
+
+.dest-card-selected {
+  border-color: rgba(243, 213, 141, 0.68);
+  background: rgba(217, 167, 74, 0.16);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 9999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.badge-observed {
+  background: rgba(16, 185, 129, 0.18);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.45);
+}
+
+.badge-simulated {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fcd34d;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+}
+
+.badge-theoretical {
+  background: rgba(168, 85, 247, 0.2);
+  color: #d8b4fe;
+  border: 1px solid rgba(168, 85, 247, 0.5);
+}
+
+.hud-bottombar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 7px 16px;
+  border-radius: 9999px;
+  align-self: center;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.cockpit-reticle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 26px;
+  height: 26px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  border: 1px solid rgba(243, 213, 141, 0.38);
+  border-radius: 50%;
+}
+
+.cockpit-reticle::before,
+.cockpit-reticle::after {
+  content: '';
+  position: absolute;
+  background: rgba(243, 213, 141, 0.45);
+}
+
+.cockpit-reticle::before {
+  left: 50%;
+  top: -6px;
+  width: 1px;
+  height: 10px;
+  transform: translateX(-50%);
+}
+
+.cockpit-reticle::after {
+  top: 50%;
+  left: -6px;
+  height: 1px;
+  width: 10px;
+  transform: translateY(-50%);
+}
+
+.alert-banner {
+  pointer-events: auto;
+  align-self: center;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: rgba(127, 29, 29, 0.85);
+  border: 1px solid rgba(251, 113, 133, 0.65);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+}
+
+.wormhole-banner {
+  pointer-events: auto;
+  align-self: center;
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: rgba(46, 16, 101, 0.85);
+  border: 1px solid rgba(192, 132, 252, 0.7);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+}
+
+.cinema-restore {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  pointer-events: auto;
+}
+
+.target-lock-reticle {
+  position: absolute;
+  width: 42px;
+  height: 42px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  border: 1px dashed rgba(243, 213, 141, 0.45);
+  border-radius: 9999px;
+  box-shadow: 0 0 10px rgba(243, 213, 141, 0.14);
+}
+
+.target-lock-label {
+  position: absolute;
+  top: 46px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 10px;
+  font-weight: 600;
+  color: #f3d58d;
+  background: rgba(15, 16, 24, 0.72);
+  padding: 2px 8px;
+  border-radius: 9999px;
+  border: 1px solid rgba(243, 213, 141, 0.28);
+}
+
+.surface-banner {
+  pointer-events: auto;
+  align-self: center;
+  padding: 8px 16px;
+  border-radius: 10px;
+  background: rgba(6, 78, 59, 0.85);
+  border: 1px solid rgba(52, 211, 153, 0.65);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+}
+
+.tour-banner {
+  pointer-events: auto;
+  align-self: center;
+  max-width: 680px;
+  padding: 10px 16px;
+  border-radius: 16px;
+  background: rgba(15, 16, 24, 0.78);
+  border: 1px solid rgba(243, 213, 141, 0.36);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(15, 16, 24, 0.35);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(243, 213, 141, 0.28);
+  border-radius: 9999px;
+}

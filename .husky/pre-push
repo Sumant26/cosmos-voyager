@@ -1,0 +1,3 @@
+npm run validate:catalog
+npm test
+npm run build
